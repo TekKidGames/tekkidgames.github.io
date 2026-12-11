@@ -1,150 +1,75 @@
-# Tekkid Games - Website Structure & Deployment Guide
+# MobiGames Website
 
-## Project Overview
+Static studio and game websites for `tekkid.com`, inspired by the way Guru separates its studio-wide information from individual game pages.
 
-This repository contains the website structure for tekkid.com, modeled after gurugame.ai and solitaire.gurugame.ai. The site features:
+## Site structure
 
-- **Main domain**: tekkid.com (universal policies and game hub)
-- **Game subdomains**: solitaire.tekkid.com, blast-puzzle.tekkid.com
-- **Language support**: English (default) and Vietnamese (vi/)
-- **Universal policies**: Privacy Policy and Terms of Service applicable across all games
-- **Game-specific policies**: Dedicated privacy and terms pages for each game
-
-## Directory Structure
-
-```
-tekkidgames.github.io/
-├── index.html                          # Main hub (tekkid.com)
-├── privacy-policy.html                 # Universal Privacy Policy (EN)
-├── terms-of-service.html               # Universal Terms of Service (EN)
-├── ad-partners.html                    # Ad & Analytics Partners (EN)
-├── assets/
-│   └── style.css                       # Shared stylesheet
-├── .nojekyll                           # GitHub Pages flag
-├── solitaire/                          # solitaire.tekkid.com
-│   ├── index.html                      # Game landing page
-│   ├── privacy-policy.html             # Game-specific Privacy Policy (EN)
-│   └── terms-of-service.html           # Game-specific Terms of Service (EN)
-├── blast-puzzle/                       # blast-puzzle.tekkid.com
-│   ├── index.html                      # Game landing page
-│   ├── privacy-policy.html             # Game-specific Privacy Policy (EN)
-│   └── terms-of-service.html           # Game-specific Terms of Service (EN)
-└── vi/                                 # Vietnamese language versions
-    ├── privacy-policy.html             # Universal Privacy Policy (VI)
-    ├── terms-of-service.html           # Universal Terms of Service (VI)
-    ├── solitaire/                      # solitaire.tekkid.com (VI)
-    │   ├── privacy-policy.html
-    │   └── terms-of-service.html
-    └── blast-puzzle/                   # blast-puzzle.tekkid.com (VI)
-        ├── privacy-policy.html
-        └── terms-of-service.html
+```text
+/
+├── index.html
+├── privacy-policy.html          # MobiGames-wide privacy policy
+├── terms-of-service.html         # MobiGames-wide terms
+├── ad-partners.html              # Partner directory (keep in sync with active SDKs)
+├── sitemap.xml
+├── robots.txt
+├── assets/style.css
+├── solitaire/                    # Deploy as solitaire.tekkid.com
+├── blast-puzzle/                 # Deploy as blast-puzzle.tekkid.com
+└── vi/                           # Vietnamese pages
 ```
 
-## Available Games
+Each game has its own landing page and English privacy and terms pages. Vietnamese translations are under `vi/` and `vi/<game>/`. A game privacy page is a **supplement** to the universal policy: the universal page describes shared practices and rights; game pages identify only game-specific details. Keep the two consistent.
 
-| Game | Subdomain | Package ID |
-|------|-----------|------------|
-| Solitaire | solitaire.tekkid.com | N/A (web game) |
-| Blast Puzzle | blast-puzzle.tekkid.com | com.mobigames.blast |
+## Policy maintenance requirements
 
-## Deployment Options
+- The publisher name is **MobiGames** throughout the site.
+- Only state data collection, features, SDKs, retention periods, legal bases, and opt-out controls that match the live app and its current release.
+- The app-store privacy/data-safety disclosures must match the app's actual SDKs and behavior.
+- Keep `ad-partners.html` limited to partners actually integrated in at least one current game, and indicate which games/releases use each partner.
+- Review both English and Vietnamese versions whenever policy content changes.
+- The policy text is a working template, not legal advice. Have it reviewed for the jurisdictions where each game is offered.
 
-### Option 1: GitHub Pages
+## Domains and routes
 
-**Prerequisites**: GitHub account, domain tekkid.com
+| Site | Domain | Main pages |
+|---|---|---|
+| Studio | `tekkid.com` | `/`, `/privacy-policy.html`, `/terms-of-service.html`, `/ad-partners.html` |
+| Solitaire | `solitaire.tekkid.com` | `/`, `/privacy-policy.html`, `/terms-of-service.html` |
+| Blast Puzzle | `blast-puzzle.tekkid.com` | `/`, `/privacy-policy.html`, `/terms-of-service.html` |
 
-1. Create repository `tekkidgames.github.io`
-2. Push all files to `main` branch
-3. Enable GitHub Pages in Settings → Pages → Source: `main` branch `/ (root)`
-4. Add custom domain `tekkid.com` in GitHub Pages settings
-5. Configure DNS at your domain provider:
+The repository's `solitaire/` and `blast-puzzle/` directories represent the contents to publish at each game subdomain's document root. Configure the host/build so each subdomain serves its corresponding directory as `/`; do not assume a DNS CNAME alone rewrites `/solitaire/` into the subdomain root.
 
-   **For root domain (tekkid.com)**:
-   ```text
-   A    @    185.199.108.153
-   A    @    185.199.109.153
-   A    @    185.199.110.153
-   A    @    185.199.111.153
-   ```
+## Deployment
 
-   **For subdomains (solitaire.tekkid.com, blast-puzzle.tekkid.com)**:
-   ```text
-   CNAME    solitaire    tekkidgames.github.io
-   CNAME    blast-puzzle    tekkidgames.github.io
-   ```
+### GitHub Pages
 
-### Option 2: Cloudflare Pages
+GitHub Pages supports one custom domain per Pages site. For the studio plus separate game subdomains, use a separate Pages site/repository per domain, or use Cloudflare Pages for a single project with multiple custom domains and explicit routing/build setup.
 
-**Prerequisites**: Cloudflare account, domain tekkid.com
+For the studio repository:
 
-1. Connect GitHub repository to Cloudflare Pages
-2. Add custom domain `tekkid.com` in Cloudflare dashboard
-3. Add subdomains `solitaire.tekkid.com` and `blast-puzzle.tekkid.com`
-4. Cloudflare will auto-configure DNS and SSL
+1. Push the root site to the GitHub repository and enable Pages from the deployment branch or a GitHub Actions workflow.
+2. Set the Pages custom domain to `tekkid.com`.
+3. Add the GitHub Pages apex A records shown in GitHub's documentation/settings and a `www` CNAME to the Pages hostname.
+4. Publish each game's directory as the root of a separate Pages site/repository, set its custom domain, and follow GitHub's DNS instructions for that site.
+5. Enable HTTPS after DNS validation completes.
 
-## File Descriptions
+Do not point multiple game hostnames at one GitHub Pages site and expect it to serve different subdirectory roots; DNS does not perform that path mapping.
 
-### Root-Level Files
+### Cloudflare Pages
 
-| File | Description |
-|------|-------------|
-| `index.html` | Main hub listing all games, links to universal policies, and developer contact |
-| `privacy-policy.html` | Comprehensive privacy policy covering all games and data practices |
-| `terms-of-service.html` | Universal terms covering eligibility, IAP, ads, IP, privacy, disclaimer |
-| `ad-partners.html` | Directory of third-party advertising and analytics partners |
-| `assets/style.css` | Shared stylesheet with cards, tables, language switcher, responsive design |
+1. Connect the repository in **Workers & Pages → Create application → Pages → Connect to Git**.
+2. For the studio project, use no framework/build command and publish the repository root.
+3. Add `tekkid.com` as a custom domain and let Cloudflare configure DNS (or follow its instructions if DNS is managed elsewhere).
+4. To host each game on its own subdomain, either create a Pages project for each game with its game directory as the project root/build output, or configure explicit routing that serves the correct directory for each hostname.
+5. Add `solitaire.tekkid.com` and `blast-puzzle.tekkid.com` as custom domains on the corresponding projects. Confirm TLS/HTTPS is active.
 
-### Game Subdirectories
+Cloudflare Pages does not automatically map a hostname to a same-named folder just because that hostname is added as a custom domain. Configure separate projects or hostname-aware routing.
 
-Each game directory (`solitaire/`, `blast-puzzle/`) contains:
+## Sitemap
 
-| File | Description |
-|------|-------------|
-| `index.html` | Game landing page with description and contact email |
-| `privacy-policy.html` | Game-specific privacy policy (references game features, data collection) |
-| `terms-of-service.html` | Game-specific terms of service (age requirement, license, IAP, ads, IP) |
-
-### Vietnamese Subdirectories
-
-Each game directory under `vi/` contains the same files translated to Vietnamese, with language switcher pills linking to English versions.
-
-## Key Features
-
-- **Responsive design**: Works on mobile and desktop
-- **Language switcher**: Toggle between English and Vietnamese on every page
-- **Universal + game-specific policies**: Root-level policies for cross-game coverage, plus dedicated game pages
-- **Contact emails**: `support@tekkid.com` for general support, `privacy@tekkid.com` for privacy requests
-- **Ad partners directory**: Lists third-party SDKs and their privacy policies
-- **TOC (Table of Contents)**: On policy pages for easy navigation
-- **Data retention**: 14 months of inactivity triggers data deletion
-
-## Development Notes
-
-- All internal links use relative paths for portability across domains
-- Stylesheet: `../assets/style.css` from subdomain directories, `./assets/style.css` from root
-- Language links use `../` to navigate between root and `/vi/` paths
-- Game-specific policies reference universal policies for cross-referencing
-
-## Deployment Checklist
-
-- [ ] Purchase domain `tekkid.com`
-- [ ] Choose deployment platform (GitHub Pages or Cloudflare Pages)
-- [ ] Push all files to repository
-- [ ] Configure custom domain in platform settings
-- [ ] Add DNS records at domain provider
-- [ ] Wait for DNS propagation (15-60 minutes)
-- [ ] Verify HTTPS/SSL is active
-- [ ] Test all subdomains work correctly
-- [ ] Test Vietnamese language versions
-- [ ] Test all links and navigation
-- [ ] Set up email forwarding for `support@tekkid.com` and `privacy@tekkid.com`
-
-## License
-
-This project is open source and available for modification. The design is inspired by gurugame.ai/solitaire.gurugame.ai structure.
+`sitemap.xml` lists the public studio and game pages on their intended canonical domains. Update it whenever a game, locale, or public page is added or removed. The subdomain projects should also expose the sitemap entries relevant to their hostname if search-engine tooling requires per-host sitemaps.
 
 ## Contact
 
-- Developer: Tekkid Games
-- Support: support@tekkid.com
-- Privacy: privacy@tekkid.com
+- Support: `support@tekkid.com`
+- Privacy requests: `privacy@tekkid.com`
