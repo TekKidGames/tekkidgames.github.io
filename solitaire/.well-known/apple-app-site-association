@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["REPLACE_WITH_APPLE_TEAM_ID.com.tekkid.solitaire.klondike"],
+        "components": [
+          { "/": "/asa" },
+          { "/": "/asd/*" },
+          { "/": "/deal/*" }
+        ]
+      }
+    ]
+  }
+}

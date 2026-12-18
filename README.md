@@ -1,6 +1,6 @@
 # MobiGames Website
 
-Static studio and game websites for `tekkid.com`, inspired by the way Guru separates its studio-wide information from individual game pages.
+Static studio and game websites for `tekkid.com`, separating studio-wide information from individual game pages.
 
 ## Site structure
 
@@ -41,19 +41,14 @@ The repository's `solitaire/` and `blast-puzzle/` directories represent the cont
 
 ## Deployment
 
-### GitHub Pages
+### Project layout
 
-GitHub Pages supports one custom domain per Pages site. For the studio plus separate game subdomains, use a separate Pages site/repository per domain, or use Cloudflare Pages for a single project with multiple custom domains and explicit routing/build setup.
+Hosting is Cloudflare Pages, two projects from this repo:
 
-For the studio repository:
+- `tekkid-site` -> `tekkid.com` / `www` (publish the repo root; ignore `solitaire/**`, `vi/solitaire/**` in build watch paths).
+- `tekkid-solitaire-site` -> `solitaire.tekkid.com`: build command `bash scripts/build-solitaire.sh`, output `dist-solitaire/`; watch paths `solitaire/**`, `vi/solitaire/**`, `assets/**`, `scripts/build-solitaire.sh`.
 
-1. Push the root site to the GitHub repository and enable Pages from the deployment branch or a GitHub Actions workflow.
-2. Set the Pages custom domain to `tekkid.com`.
-3. Add the GitHub Pages apex A records shown in GitHub's documentation/settings and a `www` CNAME to the Pages hostname.
-4. Publish each game's directory as the root of a separate Pages site/repository, set its custom domain, and follow GitHub's DNS instructions for that site.
-5. Enable HTTPS after DNS validation completes.
-
-Do not point multiple game hostnames at one GitHub Pages site and expect it to serve different subdirectory roots; DNS does not perform that path mapping.
+Solitaire hosting config lives in `solitaire/_redirects`, `solitaire/_headers` and `solitaire/.well-known/` (fill in the real SHA-256 / Apple Team ID before release).
 
 ### Cloudflare Pages
 
