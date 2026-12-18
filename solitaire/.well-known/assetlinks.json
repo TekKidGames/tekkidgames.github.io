@@ -7,7 +7,6 @@
       "namespace": "android_app",
       "package_name": "com.tekkid.solitaire.klondike",
       "sha256_cert_fingerprints": [
-        "REPLACE_WITH_PLAY_APP_SIGNING_SHA256_FINGERPRINT",
         "74:29:56:AF:61:65:39:E7:5F:A5:B0:26:41:F8:2A:7B:F0:A6:98:67:F0:01:3E:BF:B4:EF:49:91:B5:51:CD:DE",
         "A1:5B:10:A1:4C:A4:02:A6:76:57:3B:1D:0D:DE:25:89:59:11:D4:49:59:32:A2:8F:55:41:CD:65:5B:87:FD:D5",
         "D2:CD:03:5F:06:C0:85:F2:3E:10:47:1A:85:E9:4A:2A:0D:0B:7A:FF:A1:71:4B:74:E9:32:B5:19:69:13:C3:7A"
