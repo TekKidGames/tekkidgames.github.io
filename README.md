@@ -43,12 +43,15 @@ The repository's `solitaire/` and `blast-puzzle/` directories represent the cont
 
 ### Project layout
 
-Hosting is Cloudflare Pages, two projects from this repo:
+Two Cloudflare Pages projects (direct upload, deployed by GitHub Actions on the self-hosted `dokploy` runner):
 
-- `tekkid-site` -> `tekkid.com` / `www` (publish the repo root; ignore `solitaire/**`, `vi/solitaire/**` in build watch paths).
-- `tekkid-solitaire-site` -> `solitaire.tekkid.com`: build command `bash scripts/build-solitaire.sh`, output `dist-solitaire/`; watch paths `solitaire/**`, `vi/solitaire/**`, `assets/**`, `scripts/build-solitaire.sh`.
+| Project | URL | Build | Workflow |
+|---|---|---|---|
+| `mobigames` | `https://mobigames.pages.dev` (studio site; `tekkid.com` is used by Dokploy for now) | `bash scripts/build-studio.sh` -> `dist-studio/` | `deploy-studio-site.yml` |
+| `tekkid-solitaire-site` | `https://solitaire.tekkid.com` | `bash scripts/build-solitaire.sh` -> `dist-solitaire/` | `deploy-solitaire-site.yml` |
 
-Solitaire hosting config lives in `solitaire/_redirects`, `solitaire/_headers` and `solitaire/.well-known/` (fill in the real SHA-256 / Apple Team ID before release).
+Solitaire hosting config lives in `solitaire/_redirects`, `solitaire/_headers` and `solitaire/.well-known/`.
+Cloudflare Pages serves `/policy.html` as `/policy` (308); old `privacy-policy.html` / `terms-of-service.html` redirect (301) to the new pages.
 
 ### Cloudflare Pages
 

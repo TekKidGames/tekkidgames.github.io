@@ -1,8 +1,8 @@
 # Legal pages renamed
-/privacy-policy.html /policy.html 301
-/terms-of-service.html /termsofservice.html 301
-/vi/privacy-policy.html /vi/policy.html 301
-/vi/terms-of-service.html /vi/termsofservice.html 301
+/privacy-policy.html /policy 301
+/terms-of-service.html /termsofservice 301
+/vi/privacy-policy.html /vi/policy 301
+/vi/terms-of-service.html /vi/termsofservice 301
 
 # Shared deal links -> web game (302: target changes when the game is embedded via iframe)
 /asa https://solitaire-klondike-game.pages.dev/asa 302
