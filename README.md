@@ -43,7 +43,7 @@ The repository's `solitaire/` and `blast-puzzle/` directories represent the cont
 
 ### Project layout
 
-Two Cloudflare Pages projects (direct upload, deployed by GitHub Actions on the self-hosted `dokploy` runner):
+Two Cloudflare Pages projects (direct upload, deployed by GitHub Actions on `ubuntu-latest` with repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`):
 
 | Project | URL | Build | Workflow |
 |---|---|---|---|
