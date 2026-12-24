@@ -8,7 +8,7 @@ OUT=dist-studio
 rm -rf "$OUT"
 mkdir -p "$OUT"
 
-cp ./*.html robots.txt sitemap.xml "$OUT/"
+cp ./*.html app-ads.txt robots.txt sitemap.xml "$OUT/"
 cp -r assets blast-puzzle "$OUT/"
 mkdir -p "$OUT/vi"
 find vi -mindepth 1 -maxdepth 1 ! -name solitaire -exec cp -r {} "$OUT/vi/" \;
